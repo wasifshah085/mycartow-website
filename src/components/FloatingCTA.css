@@ -1,0 +1,162 @@
+/* Floating CTA Container */
+.floating-cta-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+/* Floating Options */
+.floating-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.floating-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 24px;
+  border-radius: var(--radius-full);
+  font-size: 15px;
+  font-weight: 600;
+  color: white;
+  box-shadow: var(--shadow-lg);
+  transition: all var(--transition-normal);
+}
+
+.floating-option:hover {
+  transform: translateX(-4px);
+}
+
+.floating-option.call {
+  background: var(--primary);
+}
+
+.floating-option.call:hover {
+  background: var(--primary-dark);
+}
+
+.floating-option.whatsapp {
+  background: var(--whatsapp);
+}
+
+.floating-option.whatsapp:hover {
+  background: #20BA5C;
+}
+
+/* Toggle Button */
+.floating-toggle {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary);
+  border-radius: 50%;
+  color: white;
+  box-shadow: var(--shadow-lg), var(--shadow-glow);
+  transition: all var(--transition-normal);
+}
+
+.floating-toggle:hover {
+  transform: scale(1.05);
+}
+
+.floating-toggle.expanded {
+  background: var(--bg-card);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-lg);
+}
+
+.toggle-pulse {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: transparent;
+  border: 2px solid var(--primary);
+  animation: toggle-pulse 2s infinite;
+  pointer-events: none;
+}
+
+@keyframes toggle-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.3);
+    opacity: 0;
+  }
+}
+
+/* Mobile CTA Bar (Hidden by default) */
+.mobile-cta-bar {
+  display: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .floating-cta-container {
+    bottom: 0;
+    right: 0;
+    left: 0;
+    flex-direction: row;
+    align-items: flex-end;
+  }
+
+  .floating-toggle,
+  .floating-options {
+    display: none;
+  }
+
+  .mobile-cta-bar {
+    display: flex;
+    width: 100%;
+    padding: 12px 16px;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom, 0));
+    background: var(--bg-card);
+    border-top: 1px solid var(--border-color);
+    gap: 12px;
+  }
+
+  .mobile-cta-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 20px;
+    border-radius: var(--radius-md);
+    font-size: 15px;
+    font-weight: 600;
+    color: white;
+  }
+
+  .mobile-cta-btn.call {
+    background: var(--primary);
+  }
+
+  .mobile-cta-btn.whatsapp {
+    background: var(--whatsapp);
+  }
+}
+
+@media (max-width: 480px) {
+  .mobile-cta-bar {
+    padding: 10px 12px;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom, 0));
+    gap: 10px;
+  }
+
+  .mobile-cta-btn {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+}
