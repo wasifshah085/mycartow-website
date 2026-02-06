@@ -1,6 +1,48 @@
-import { motion } from 'framer-motion';
+import { useRef, useState, useEffect } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { Phone, MapPin, Truck, CheckCircle } from 'lucide-react';
 import './HowItWorks.css';
+
+const StepCard = ({ step, index }) => {
+  const cardRef = useRef(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth <= 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  const { scrollYProgress } = useScroll({
+    target: cardRef,
+    offset: ["start end", "center center"]
+  });
+
+  const fillHeight = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+
+  return (
+    <motion.div
+      ref={cardRef}
+      className="step-card"
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.15, duration: 0.5 }}
+    >
+      <div className="step-number">{step.number}</div>
+      <div className="step-icon">
+        <div className="step-icon-bg"></div>
+        <motion.div className="step-icon-fill" style={{ height: isMobile ? fillHeight : "0%" }} />
+        <div className="step-icon-content">
+          <step.icon size={28} />
+        </div>
+      </div>
+      <h3 className="step-title">{step.title}</h3>
+      <p className="step-description">{step.description}</p>
+    </motion.div>
+  );
+};
 
 const HowItWorks = () => {
   const steps = [
@@ -51,21 +93,7 @@ const HowItWorks = () => {
           <div className="steps-line"></div>
           <div className="steps-grid">
             {steps.map((step, index) => (
-              <motion.div
-                key={index}
-                className="step-card"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.15, duration: 0.5 }}
-              >
-                <div className="step-number">{step.number}</div>
-                <div className="step-icon">
-                  <step.icon size={28} />
-                </div>
-                <h3 className="step-title">{step.title}</h3>
-                <p className="step-description">{step.description}</p>
-              </motion.div>
+              <StepCard key={index} step={step} index={index} />
             ))}
           </div>
         </div>

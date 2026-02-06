@@ -1,12 +1,56 @@
-import { motion } from 'framer-motion';
-import { Phone, Mail, MapPin, Clock } from 'lucide-react';
+import { useRef, useState, useEffect } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { Phone, Mail, MapPin, Clock, Facebook } from 'lucide-react';
 import WhatsAppIcon from './icons/WhatsAppIcon';
 import './Contact.css';
 
+const ContactMethod = ({ method, index }) => {
+  const methodRef = useRef(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth <= 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  const { scrollYProgress } = useScroll({
+    target: methodRef,
+    offset: ["start end", "center center"]
+  });
+
+  const fillHeight = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+
+  return (
+    <a
+      ref={methodRef}
+      href={method.link}
+      target={method.isExternal ? '_blank' : undefined}
+      rel={method.isExternal ? 'noopener noreferrer' : undefined}
+      className={`contact-method ${method.primary ? 'primary' : ''}`}
+    >
+      <div className="method-icon">
+        <div className="method-icon-bg"></div>
+        <motion.div className="method-icon-fill" style={{ height: isMobile ? fillHeight : "0%" }} />
+        <div className="method-icon-content">
+          <method.icon size={28} />
+        </div>
+      </div>
+      <div className="method-content">
+        <span className="method-title">{method.title}</span>
+        <span className="method-subtitle">{method.subtitle}</span>
+        <span className="method-value">{method.value}</span>
+      </div>
+    </a>
+  );
+};
+
 const Contact = () => {
-  const phoneNumber = '+971506808091';
-  const whatsappLink = `https://wa.me/971506808091?text=Hi, I need roadside assistance in Dubai`;
-  const email = 'towingcar44@gmail.com';
+  const phoneNumber = '+9710565680550';
+  const whatsappLink = `https://wa.me/9710565680550?text=Hi, I need roadside assistance in Dubai`;
+  const email = 'harveeysp13@gmail.com';
+  const facebookLink = 'https://www.facebook.com/61586993322410/';
 
   const contactMethods = [
     {
@@ -31,6 +75,14 @@ const Contact = () => {
       subtitle: 'For inquiries',
       value: email,
       link: `mailto:${email}`,
+    },
+    {
+      icon: Facebook,
+      title: 'Facebook',
+      subtitle: 'Follow us',
+      value: 'Visit Page',
+      link: facebookLink,
+      isExternal: true,
     },
   ];
 
@@ -73,22 +125,7 @@ const Contact = () => {
             transition={{ duration: 0.5 }}
           >
             {contactMethods.map((method, index) => (
-              <a
-                key={index}
-                href={method.link}
-                target={method.isExternal ? '_blank' : undefined}
-                rel={method.isExternal ? 'noopener noreferrer' : undefined}
-                className={`contact-method ${method.primary ? 'primary' : ''}`}
-              >
-                <div className="method-icon">
-                  <method.icon size={28} />
-                </div>
-                <div className="method-content">
-                  <span className="method-title">{method.title}</span>
-                  <span className="method-subtitle">{method.subtitle}</span>
-                  <span className="method-value">{method.value}</span>
-                </div>
-              </a>
+              <ContactMethod key={index} method={method} index={index} />
             ))}
           </motion.div>
 

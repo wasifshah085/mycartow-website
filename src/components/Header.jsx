@@ -24,7 +24,7 @@ const Header = () => {
     { name: 'FAQ', href: '#faq' },
   ];
 
-  const phoneNumber = '+971506808091';
+  const phoneNumber = '+9710565680550';
   const whatsappLink = `https://wa.me/971506808091?text=Hi, I need roadside assistance in Dubai`;
 
   return (

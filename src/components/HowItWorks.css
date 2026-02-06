@@ -49,19 +49,59 @@
   align-items: center;
   justify-content: center;
   margin: 0 auto 20px;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+}
+
+.step-icon-bg {
+  position: absolute;
+  inset: 0;
   background: var(--bg-card);
   border: 2px solid var(--border-color);
-  border-radius: 50%;
+  border-radius: inherit;
+}
+
+.step-icon-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, var(--primary) 0%, var(--primary-light) 100%);
+  border-radius: inherit;
+  z-index: 1;
+  transition: height 0.3s ease;
+}
+
+.step-icon-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: var(--primary);
-  transition: all var(--transition-normal);
+  transition: color 0.3s ease;
+}
+
+/* Desktop: hover to fill */
+.step-card:hover .step-icon-fill {
+  height: 100% !important;
+}
+
+.step-card:hover .step-icon-content {
+  color: white;
 }
 
 .step-card:hover .step-icon {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: white;
   transform: scale(1.1);
   box-shadow: var(--shadow-glow);
+}
+
+/* Mobile: white icon by default (for scroll fill) */
+@media (max-width: 768px) {
+  .step-icon-content {
+    color: white;
+  }
 }
 
 .step-title {
@@ -140,6 +180,11 @@
   .step-icon {
     width: 64px;
     height: 64px;
+  }
+
+  .step-icon-content svg {
+    width: 24px;
+    height: 24px;
   }
 
   .how-cta {

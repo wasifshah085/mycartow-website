@@ -321,14 +321,18 @@ button {
     --section-padding: 60px 16px;
   }
 
+  body {
+    padding-bottom: 80px;
+  }
+
   .btn {
-    padding: 14px 24px;
-    font-size: 15px;
+    padding: 12px 20px;
+    font-size: 14px;
   }
 
   .btn-large {
-    padding: 16px 32px;
-    font-size: 16px;
+    padding: 14px 24px;
+    font-size: 15px;
   }
 
   .floating-cta {
@@ -348,6 +352,15 @@ button {
   }
 
   .section-label {
-    font-size: 11px;
+    font-size: 12px;
+    padding: 8px 18px;
+  }
+
+  .section-title {
+    font-size: 28px;
+  }
+
+  .section-subtitle {
+    font-size: 15px;
   }
 }

@@ -1,11 +1,12 @@
-import { Phone, Mail, MapPin } from 'lucide-react';
+import { Phone, Mail, MapPin, Facebook } from 'lucide-react';
 import WhatsAppIcon from './icons/WhatsAppIcon';
 import './Footer.css';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
-  const phoneNumber = '+971506808091';
-  const whatsappLink = `https://wa.me/971506808091?text=Hi, I need roadside assistance in Dubai`;
+  const phoneNumber = '+9710565680550';
+  const whatsappLink = `https://wa.me/9710565680550?text=Hi, I need roadside assistance in Dubai`;
+  const facebookLink = 'https://www.facebook.com/61586993322410/';
 
   const services = [
     'Car Towing',
@@ -41,15 +42,19 @@ const Footer = () => {
             <div className="footer-contact">
               <a href={`tel:${phoneNumber}`} className="footer-contact-item">
                 <Phone size={16} />
-                <span>+971 50 680 8091</span>
+                <span>+971 056 568 0550</span>
               </a>
               <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="footer-contact-item">
                 <WhatsAppIcon size={16} />
                 <span>WhatsApp</span>
               </a>
-              <a href="mailto:towingcar44@gmail.com" className="footer-contact-item">
+              <a href="mailto:harveeysp13@gmail.com" className="footer-contact-item">
                 <Mail size={16} />
-                <span>towingcar44@gmail.com</span>
+                <span>harveeysp13@gmail.com</span>
+              </a>
+              <a href={facebookLink} target="_blank" rel="noopener noreferrer" className="footer-contact-item">
+                <Facebook size={16} />
+                <span>Facebook</span>
               </a>
             </div>
           </div>
@@ -66,8 +71,8 @@ const Footer = () => {
             </ul>
           </div>
 
-          {/* Areas Column */}
-          <div className="footer-column">
+          {/* Areas Column - Desktop Only */}
+          <div className="footer-column footer-areas-desktop">
             <h4 className="footer-title">Service Areas</h4>
             <ul className="footer-links">
               {areas.map((area, index) => (

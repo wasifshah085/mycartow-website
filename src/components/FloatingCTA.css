@@ -119,8 +119,8 @@
   .mobile-cta-bar {
     display: flex;
     width: 100%;
-    padding: 12px 16px;
-    padding-bottom: calc(12px + env(safe-area-inset-bottom, 0));
+    padding: 16px 16px;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom, 0));
     background: var(--bg-card);
     border-top: 1px solid var(--border-color);
     gap: 12px;
@@ -131,32 +131,59 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    padding: 14px 20px;
+    gap: 10px;
+    padding: 18px 24px;
     border-radius: var(--radius-md);
-    font-size: 15px;
-    font-weight: 600;
+    font-size: 18px;
+    font-weight: 700;
     color: white;
+    box-shadow: var(--shadow-md);
   }
 
   .mobile-cta-btn.call {
     background: var(--primary);
+    animation: pulse-mobile 2s infinite;
   }
 
   .mobile-cta-btn.whatsapp {
     background: var(--whatsapp);
+    animation: pulse-mobile-whatsapp 2s infinite;
+  }
+
+  @keyframes pulse-mobile {
+    0% {
+      box-shadow: 0 0 0 0 rgba(255, 107, 0, 0.5);
+    }
+    70% {
+      box-shadow: 0 0 0 12px rgba(255, 107, 0, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(255, 107, 0, 0);
+    }
+  }
+
+  @keyframes pulse-mobile-whatsapp {
+    0% {
+      box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
+    }
+    70% {
+      box-shadow: 0 0 0 12px rgba(37, 211, 102, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+    }
   }
 }
 
 @media (max-width: 480px) {
   .mobile-cta-bar {
-    padding: 10px 12px;
-    padding-bottom: calc(10px + env(safe-area-inset-bottom, 0));
+    padding: 14px 12px;
+    padding-bottom: calc(14px + env(safe-area-inset-bottom, 0));
     gap: 10px;
   }
 
   .mobile-cta-btn {
-    padding: 12px 16px;
-    font-size: 14px;
+    padding: 16px 20px;
+    font-size: 16px;
   }
 }

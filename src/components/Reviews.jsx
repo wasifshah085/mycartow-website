@@ -1,8 +1,29 @@
+import { useState, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { Star, Quote } from 'lucide-react';
+import { Star, Quote, ChevronLeft, ChevronRight } from 'lucide-react';
 import './Reviews.css';
 
 const Reviews = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const carouselRef = useRef(null);
+
+  const handleScroll = () => {
+    if (carouselRef.current) {
+      const scrollLeft = carouselRef.current.scrollLeft;
+      const cardWidth = carouselRef.current.offsetWidth;
+      const newIndex = Math.round(scrollLeft / cardWidth);
+      setActiveIndex(newIndex);
+    }
+  };
+
+  const scrollToIndex = (index) => {
+    if (carouselRef.current) {
+      const cardWidth = carouselRef.current.offsetWidth;
+      carouselRef.current.scrollTo({ left: cardWidth * index, behavior: 'smooth' });
+      setActiveIndex(index);
+    }
+  };
+
   const reviews = [
     {
       name: 'Ahmed K.',
@@ -59,7 +80,8 @@ const Reviews = () => {
           </p>
         </motion.div>
 
-        <div className="reviews-grid">
+        {/* Desktop Grid */}
+        <div className="reviews-grid reviews-desktop">
           {reviews.map((review, index) => (
             <motion.div
               key={index}
@@ -87,6 +109,70 @@ const Reviews = () => {
               </div>
             </motion.div>
           ))}
+        </div>
+
+        {/* Mobile Carousel */}
+        <div className="reviews-carousel-wrapper reviews-mobile">
+          <div
+            className="reviews-carousel"
+            ref={carouselRef}
+            onScroll={handleScroll}
+          >
+            {reviews.map((review, index) => (
+              <div key={index} className="review-card carousel-card">
+                <Quote className="review-quote" size={24} />
+                <div className="review-stars">
+                  {[...Array(review.rating)].map((_, i) => (
+                    <Star key={i} size={16} fill="currentColor" />
+                  ))}
+                </div>
+                <p className="review-text">{review.text}</p>
+                <div className="review-author">
+                  <div className="review-avatar">
+                    {review.name.charAt(0)}
+                  </div>
+                  <div className="review-info">
+                    <span className="review-name">{review.name}</span>
+                    <span className="review-location">{review.location}</span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Carousel Controls */}
+          <div className="carousel-controls">
+            <button
+              className="carousel-arrow"
+              onClick={() => scrollToIndex(Math.max(0, activeIndex - 1))}
+              disabled={activeIndex === 0}
+              aria-label="Previous review"
+            >
+              <ChevronLeft size={20} />
+            </button>
+
+            <div className="carousel-dots">
+              {reviews.map((_, index) => (
+                <button
+                  key={index}
+                  className={`carousel-dot ${index === activeIndex ? 'active' : ''}`}
+                  onClick={() => scrollToIndex(index)}
+                  aria-label={`Go to review ${index + 1}`}
+                />
+              ))}
+            </div>
+
+            <button
+              className="carousel-arrow"
+              onClick={() => scrollToIndex(Math.min(reviews.length - 1, activeIndex + 1))}
+              disabled={activeIndex === reviews.length - 1}
+              aria-label="Next review"
+            >
+              <ChevronRight size={20} />
+            </button>
+          </div>
+
+          <p className="carousel-hint">Swipe to see more reviews</p>
         </div>
 
         <motion.div

@@ -77,15 +77,53 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 107, 0, 0.1);
   border-radius: var(--radius-md);
-  color: var(--primary);
-  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
 }
 
-.feature-item:hover .feature-icon {
-  background: var(--primary);
+.feature-icon-bg {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 107, 0, 0.1);
+  border-radius: inherit;
+}
+
+.feature-icon-fill {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, var(--primary) 0%, var(--primary-light) 100%);
+  border-radius: inherit;
+  z-index: 1;
+  transition: height 0.3s ease;
+}
+
+.feature-icon-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  transition: color 0.3s ease;
+}
+
+/* Desktop: hover to fill */
+.feature-item:hover .feature-icon-fill {
+  height: 100% !important;
+}
+
+.feature-item:hover .feature-icon-content {
   color: white;
+}
+
+/* Mobile: white icon by default (for scroll fill) */
+@media (max-width: 768px) {
+  .feature-icon-content {
+    color: white;
+  }
 }
 
 .feature-content {
@@ -160,6 +198,11 @@
     width: 44px;
     height: 44px;
     min-width: 44px;
+  }
+
+  .feature-icon-content svg {
+    width: 18px;
+    height: 18px;
   }
 
   .feature-title {

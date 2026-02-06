@@ -1,6 +1,49 @@
-import { motion } from 'framer-motion';
+import { useRef, useState, useEffect } from 'react';
+import { motion, useScroll, useTransform } from 'framer-motion';
 import { Clock, Shield, Award, Wallet, Users, Headphones } from 'lucide-react';
 import './WhyUs.css';
+
+const FeatureItem = ({ feature, index }) => {
+  const itemRef = useRef(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth <= 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  const { scrollYProgress } = useScroll({
+    target: itemRef,
+    offset: ["start end", "center center"]
+  });
+
+  const fillHeight = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+
+  return (
+    <motion.div
+      ref={itemRef}
+      className="feature-item"
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ delay: index * 0.1, duration: 0.4 }}
+    >
+      <div className="feature-icon">
+        <div className="feature-icon-bg"></div>
+        <motion.div className="feature-icon-fill" style={{ height: isMobile ? fillHeight : "0%" }} />
+        <div className="feature-icon-content">
+          <feature.icon size={22} />
+        </div>
+      </div>
+      <div className="feature-content">
+        <h4 className="feature-title">{feature.title}</h4>
+        <p className="feature-description">{feature.description}</p>
+      </div>
+    </motion.div>
+  );
+};
 
 const WhyUs = () => {
   const features = [
@@ -81,22 +124,7 @@ const WhyUs = () => {
             transition={{ duration: 0.5, delay: 0.2 }}
           >
             {features.map((feature, index) => (
-              <motion.div
-                key={index}
-                className="feature-item"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1, duration: 0.4 }}
-              >
-                <div className="feature-icon">
-                  <feature.icon size={22} />
-                </div>
-                <div className="feature-content">
-                  <h4 className="feature-title">{feature.title}</h4>
-                  <p className="feature-description">{feature.description}</p>
-                </div>
-              </motion.div>
+              <FeatureItem key={index} feature={feature} index={index} />
             ))}
           </motion.div>
         </div>

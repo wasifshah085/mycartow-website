@@ -219,16 +219,16 @@
 /* Mobile Menu */
 .mobile-menu {
   position: fixed;
-  top: 80px;
+  top: 120px;
   left: 0;
   right: 0;
   bottom: 0;
   z-index: 999;
   background: var(--bg-dark);
-  padding: 30px 20px;
+  padding: 24px 20px;
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 32px;
   overflow-y: auto;
 }
 
@@ -258,13 +258,16 @@
 .mobile-cta {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   margin-top: auto;
+  padding-bottom: 20px;
 }
 
 .mobile-cta .btn {
   width: 100%;
   justify-content: center;
+  padding: 12px 20px;
+  font-size: 14px;
 }
 
 /* Responsive */
@@ -300,20 +303,40 @@
 
 @media (max-width: 480px) {
   .header-container {
-    padding: 12px 16px;
+    padding: 10px 16px;
   }
 
   .logo {
     font-size: 18px;
   }
 
-  .logo-icon {
-    font-size: 24px;
+  .logo-image {
+    height: 45px;
   }
 
   .emergency-banner {
     font-size: 12px;
-    gap: 8px;
-    padding: 6px 16px;
+    gap: 6px;
+    padding: 10px 16px;
+  }
+
+  .emergency-banner .separator {
+    display: none;
+  }
+
+  .mobile-menu {
+    top: 110px;
+    padding: 20px 16px;
+  }
+
+  .mobile-nav-link {
+    padding: 14px 16px;
+    font-size: 16px;
+  }
+
+  .mobile-cta .btn {
+    padding: 12px 18px;
+    font-size: 14px;
+    font-weight: 600;
   }
 }

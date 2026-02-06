@@ -1,6 +1,58 @@
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { useRef, useState, useEffect } from 'react';
 import { Truck, CircleDot, Bike, Car, Wrench, Battery, Phone } from 'lucide-react';
 import './Services.css';
+
+const ServiceCard = ({ service, index }) => {
+  const cardRef = useRef(null);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth <= 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  const { scrollYProgress } = useScroll({
+    target: cardRef,
+    offset: ["start end", "center center"]
+  });
+
+  const fillHeight = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+
+  return (
+    <motion.div
+      ref={cardRef}
+      className="service-card"
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5, delay: index * 0.1 }}
+    >
+      <div className="service-icon">
+        <div className="icon-background"></div>
+        <motion.div
+          className="icon-fill"
+          style={{ height: isMobile ? fillHeight : "0%" }}
+        />
+        <div className="icon-content">
+          <service.icon size={28} />
+        </div>
+      </div>
+      <h3 className="service-title">{service.title}</h3>
+      <p className="service-description">{service.description}</p>
+      <ul className="service-features">
+        {service.features.map((feature, idx) => (
+          <li key={idx}>
+            <span className="feature-check">✓</span>
+            {feature}
+          </li>
+        ))}
+      </ul>
+    </motion.div>
+  );
+};
 
 const Services = () => {
   const services = [
@@ -42,19 +94,6 @@ const Services = () => {
     },
   ];
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: { staggerChildren: 0.1 },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5 } },
-  };
-
   return (
     <section id="services" className="services section">
       <div className="container">
@@ -72,31 +111,11 @@ const Services = () => {
           </p>
         </motion.div>
 
-        <motion.div
-          className="services-grid"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-        >
+        <div className="services-grid">
           {services.map((service, index) => (
-            <motion.div key={index} className="service-card" variants={itemVariants}>
-              <div className="service-icon">
-                <service.icon size={28} />
-              </div>
-              <h3 className="service-title">{service.title}</h3>
-              <p className="service-description">{service.description}</p>
-              <ul className="service-features">
-                {service.features.map((feature, idx) => (
-                  <li key={idx}>
-                    <span className="feature-check">✓</span>
-                    {feature}
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
+            <ServiceCard key={index} service={service} index={index} />
           ))}
-        </motion.div>
+        </div>
 
         <motion.div
           className="services-cta"
@@ -106,7 +125,7 @@ const Services = () => {
           transition={{ delay: 0.4, duration: 0.5 }}
         >
           <p>Need help now? Don't wait.</p>
-          <a href="tel:+971506808091" className="btn btn-primary">
+          <a href="tel:+9710565680550" className="btn btn-primary">
             <Phone size={20} />
             Call +971 50 680 8091
           </a>
